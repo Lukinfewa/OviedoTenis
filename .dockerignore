@@ -1,0 +1,13 @@
+node_modules
+dist
+backend
+.git
+.github
+.vscode
+.env
+*.zip
+*.log
+Dockerfile
+docker-compose.yml
+MEMORIA_FINAL.md
+diagrama_uml.png

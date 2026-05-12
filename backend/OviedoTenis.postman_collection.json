@@ -1,0 +1,270 @@
+{
+  "info": {
+    "name": "OviedoTenis API",
+    "description": "Colección completa para demostrar el backend Spring Boot - Liga de Tenis",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "1. Health Check",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:8081/api/health",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "8081",
+          "path": ["api", "health"]
+        },
+        "description": "Verificar que el backend está vivo"
+      }
+    },
+    {
+      "name": "2. Jugadores - Listar todos",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:8081/api/jugadores",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "8081",
+          "path": ["api", "jugadores"]
+        },
+        "description": "Q0: Listar todos los jugadores"
+      }
+    },
+    {
+      "name": "3. Jugadores - Buscar por nivel (Intermedio)",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:8081/api/jugadores/nivel/intermedio",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "8081",
+          "path": ["api", "jugadores", "nivel", "intermedio"]
+        },
+        "description": "Buscar jugadores filtrando por nivel"
+      }
+    },
+    {
+      "name": "4. Jugadores - Crear nuevo",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n    \"nombre\": \"Pepe\",\n    \"apellidos\": \"García López\",\n    \"email\": \"pepe.garcia@oviedo.com\",\n    \"telefono\": \"600123456\",\n    \"nivel\": \"intermedio\"\n}"
+        },
+        "url": {
+          "raw": "http://localhost:8081/api/jugadores",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "8081",
+          "path": ["api", "jugadores"]
+        },
+        "description": "Crear un jugador nuevo"
+      }
+    },
+    {
+      "name": "5. Pistas - Listar disponibles",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:8081/api/pistas/disponibles",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "8081",
+          "path": ["api", "pistas", "disponibles"]
+        },
+        "description": "Q4: Ver pistas disponibles para reservar"
+      }
+    },
+    {
+      "name": "6. Temporadas - Listar activas",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:8081/api/temporadas/activas",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "8081",
+          "path": ["api", "temporadas", "activas"]
+        },
+        "description": "Ver temporadas activas donde se pueden inscribir jugadores"
+      }
+    },
+    {
+      "name": "7. Inscripciones - Inscribir jugador",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n    \"idJugador\": 5,\n    \"idTemporada\": 1\n}"
+        },
+        "url": {
+          "raw": "http://localhost:8081/api/inscripciones",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "8081",
+          "path": ["api", "inscripciones"]
+        },
+        "description": "Inscribir un jugador en una temporada"
+      }
+    },
+    {
+      "name": "8. Partidos - Programar partido",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n    \"idJugadorLocal\": 1,\n    \"idJugadorVisitante\": 2,\n    \"idPista\": 1,\n    \"idTemporada\": 1,\n    \"fechaHora\": \"2026-05-10T18:00:00\"\n}"
+        },
+        "url": {
+          "raw": "http://localhost:8081/api/partidos",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "8081",
+          "path": ["api", "partidos"]
+        },
+        "description": "Crear un partido nuevo (estado: programado)"
+      }
+    },
+    {
+      "name": "9. Partidos - Ver próximos (Q5)",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:8081/api/partidos/proximos",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "8081",
+          "path": ["api", "partidos", "proximos"]
+        },
+        "description": "Q5: Partidos programados para los próximos 7 días"
+      }
+    },
+    {
+      "name": "10. Partidos - Registrar resultado",
+      "request": {
+        "method": "PATCH",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n    \"setsLocal\": 2,\n    \"setsVisitante\": 1,\n    \"estado\": \"jugado\"\n}"
+        },
+        "url": {
+          "raw": "http://localhost:8081/api/partidos/6/resultado",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "8081",
+          "path": ["api", "partidos", "6", "resultado"]
+        },
+        "description": "Registrar resultado de un partido (actualiza clasificación automáticamente)"
+      }
+    },
+    {
+      "name": "11. Clasificación - Ranking completo (Q1)",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:8081/api/clasificacion/1",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "8081",
+          "path": ["api", "clasificacion", "1"]
+        },
+        "description": "Q1: Ver clasificación completa de la temporada 1 ordenada por puntos"
+      }
+    },
+    {
+      "name": "12. Clasificación - Top victorias (Q3)",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:8081/api/clasificacion/1/top-victorias",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "8081",
+          "path": ["api", "clasificacion", "1", "top-victorias"]
+        },
+        "description": "Q3: Jugador con más victorias en la temporada"
+      }
+    },
+    {
+      "name": "13. Clasificación - Porcentaje victorias (Q7)",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:8081/api/clasificacion/1/porcentaje-victorias",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "8081",
+          "path": ["api", "clasificacion", "1", "porcentaje-victorias"]
+        },
+        "description": "Q7: Porcentaje de victorias por jugador"
+      }
+    },
+    {
+      "name": "14. Clasificación - Sin partidos jugados (Q6)",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:8081/api/clasificacion/1/sin-partidos",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "8081",
+          "path": ["api", "clasificacion", "1", "sin-partidos"]
+        },
+        "description": "Q6: Jugadores inscritos que aún no han jugado ningún partido"
+      }
+    },
+    {
+      "name": "15. Partidos - Historial jugador (Q2)",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:8081/api/partidos/historial/1",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "8081",
+          "path": ["api", "partidos", "historial", "1"]
+        },
+        "description": "Q2: Historial completo de partidos de un jugador"
+      }
+    }
+  ]
+}
